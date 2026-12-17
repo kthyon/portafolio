@@ -289,9 +289,9 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                     {/* Title bar */}
                     <div className="relative flex items-center justify-between gap-3 border-b border-white/[0.07] px-3.5 py-2.5">
                         <div className="group/lights flex items-center gap-1.5">
-                            <button type="button" onClick={() => setOpen(false)} aria-label={t.close} title={t.close} className="flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] text-[9px] font-bold leading-none text-black/0 transition group-hover/lights:text-black/60">×</button>
-                            <button type="button" onClick={() => setOpen(false)} aria-label={t.minimize} title={t.minimize} className="flex h-3 w-3 items-center justify-center rounded-full bg-[#febc2e] text-[9px] font-bold leading-none text-black/0 transition group-hover/lights:text-black/60">−</button>
-                            <button type="button" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? t.shrink : t.expand} title={expanded ? t.shrink : t.expand} aria-pressed={expanded} className="flex h-3 w-3 items-center justify-center rounded-full bg-[#28c840] text-[8px] font-bold leading-none text-black/0 transition group-hover/lights:text-black/60">{expanded ? '−' : '+'}</button>
+                            <button type="button" onClick={() => setOpen(false)} aria-label={t.close} title={t.close} className="h-3 w-3 rounded-full bg-[#ff5f57] transition hover:brightness-110" />
+                            <button type="button" onClick={() => setOpen(false)} aria-label={t.minimize} title={t.minimize} className="h-3 w-3 rounded-full bg-[#febc2e] transition hover:brightness-110" />
+                            <button type="button" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? t.shrink : t.expand} title={expanded ? t.shrink : t.expand} aria-pressed={expanded} className="h-3 w-3 rounded-full bg-[#28c840] transition hover:brightness-110" />
                         </div>
                         <h3 className="absolute left-1/2 -translate-x-1/2 text-[11px] tracking-wide text-white/55">{t.title}</h3>
                         <div className="flex shrink-0 items-center gap-1">
