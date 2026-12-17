@@ -1,35 +1,45 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp, ArrowUpRight, RotateCcw, Sparkles, Square, X } from 'lucide-react';
+import { ArrowUpRight, RotateCcw, Send, Square, Terminal, X } from 'lucide-react';
 import { localHref } from './links';
 import { BOT_ENDPOINT } from './botConfig';
 import { emptyMemory, respond, starterQuestions, type Lang, type Memory, type Reply } from './profileBotEngine';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string; reply?: Reply };
-type Stage = { step: 'idle' } | { step: 'think' } | { step: 'stream' };
+type Stage = { step: 'idle' } | { step: 'classify' } | { step: 'retrieve'; labels: string[] } | { step: 'compose' } | { step: 'stream' };
 
-const STORE = 'cris-profile-bot:v3';
+const STORE = 'cris-profile-bot:v4';
 const copy = {
     es: {
-        title: 'Pregúntale a Cris',
-        opener: 'Hola 👋 Puedo contarte qué construye Cris, el impacto de su trabajo, su stack o cómo contactarlo. ¿Qué te gustaría saber?',
-        placeholder: 'Escribe tu pregunta...',
-        sources: 'Ver en el portafolio',
-        launcher: 'Pregúntale a Cris',
+        title: 'Cris profile',
+        opener: 'Hola. Pregúntame por Cris: impacto de su trabajo, agentes de IA y MCP, Mercado Pago, Nexo, stack o disponibilidad. Entiendo preguntas de seguimiento.',
+        placeholder: 'Pregunta sobre Cris...',
+        classify: 'analizando la pregunta',
+        compose: 'redactando respuesta',
+        retrieve: 'recuperando contexto',
+        noContext: 'sin coincidencias en el perfil',
+        sources: 'fuentes',
+        launcher: 'Preguntar por Cris',
         close: 'Cerrar asistente',
         send: 'Enviar pregunta',
         stop: 'Mostrar respuesta completa',
-        reset: 'Nueva conversación',
+        reset: 'Reiniciar conversación',
+        you: 'ask',
     },
     en: {
-        title: 'Ask about Cris',
-        opener: 'Hi 👋 I can tell you what Cris builds, the impact of his work, his stack or how to reach him. What would you like to know?',
-        placeholder: 'Type your question...',
-        sources: 'See in portfolio',
+        title: 'Cris profile',
+        opener: 'Hi. Ask me about Cris: the impact of his work, AI agents and MCP, Mercado Pago, Nexo, stack or availability. I understand follow-up questions.',
+        placeholder: 'Ask about Cris...',
+        classify: 'analyzing the question',
+        compose: 'composing answer',
+        retrieve: 'retrieving context',
+        noContext: 'no match in the profile',
+        sources: 'sources',
         launcher: 'Ask about Cris',
         close: 'Close assistant',
         send: 'Send question',
         stop: 'Show full answer',
-        reset: 'New conversation',
+        reset: 'Restart conversation',
+        you: 'ask',
     },
 };
 
@@ -128,19 +138,20 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
         const entry: { reply: Reply; timers: number[]; text?: string; abort?: AbortController } = { reply, timers };
         pending.current = entry;
         const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const labels = reply.topics.map((topic) => topic.label);
 
-        // Local engine: short length-aware pause, then stream the reply word by word.
-        const playLocal = () => {
+        // Local engine: staged reveal (analyze → retrieve → stream the composed reply).
+        const playLocal = (startAt = 0) => {
             if (pending.current !== entry) return;
-            if (reduced) { finish(); return; }
-            setStage({ step: 'think' });
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+            if (!startAt) setStage({ step: 'classify' });
+            if (!startAt) later(() => setStage({ step: 'retrieve', labels }), 320);
             const parts = chunk(reply.text);
-            let at = 420 + Math.min(question.length * 6, 380) + Math.random() * 180;
+            let at = startAt ? 120 : 760;
             later(() => setStage({ step: 'stream' }), at);
             let shown = '';
             parts.forEach((part) => {
-                at += 14 + Math.min(part.length, 10) * 2.5 + (/[.:;]\s*$/.test(part) ? 110 : /,\s*$/.test(part) ? 45 : 0);
+                at += 16 + Math.min(part.length, 12) * 3 + (/[.:;]\s*$/.test(part) ? 150 : /,\s*$/.test(part) ? 60 : 0);
                 later(() => { shown += part; setPartial(shown); }, at);
             });
             later(finish, at + 120);
@@ -148,8 +159,10 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
 
         if (!BOT_ENDPOINT) { playLocal(); return; }
 
-        // AI answer from the Worker, streamed; any failure before the first token falls back to the local engine.
-        setStage({ step: 'think' });
+        // Model answer from the Worker, streamed. Any failure before the first token falls back to the local engine.
+        setStage({ step: 'classify' });
+        later(() => setStage({ step: 'retrieve', labels: labels.length ? labels : [lang === 'es' ? 'perfil' : 'profile'] }), 320);
+        later(() => setStage((current) => (current.step === 'stream' ? current : { step: 'compose' })), 900);
         const history = [...messages.slice(-9), { role: 'user' as const, content: question }].map(({ role, content }) => ({ role, content }));
         const abort = new AbortController();
         entry.abort = abort;
@@ -166,7 +179,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                     if (done) break;
                     const piece = decoder.decode(value, { stream: true });
                     if (!piece) continue;
-                    if (!text) { clearTimeout(firstToken); setStage({ step: 'stream' }); }
+                    if (!text) { clearTimeout(firstToken); timers.forEach(clearTimeout); timers.length = 0; setStage({ step: 'stream' }); }
                     text += piece;
                     entry.text = text;
                     if (pending.current === entry) setPartial(text);
@@ -177,8 +190,10 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
             } catch {
                 clearTimeout(firstToken);
                 if (pending.current !== entry) return;
-                if (text.trim()) finish();
-                else { entry.abort = undefined; playLocal(); }
+                if (text.trim()) { finish(); return; }
+                entry.abort = undefined;
+                timers.forEach(clearTimeout); timers.length = 0;
+                playLocal(1);
             }
         })();
     };
@@ -193,80 +208,78 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
 
     const lastReply = useMemo(() => [...messages].reverse().find((m) => m.role === 'assistant')?.reply, [messages]);
     const suggestions = busy ? [] : messages.length ? lastReply?.suggestions ?? [] : starterQuestions(lang).slice(0, 4);
-    const chip = 'rounded-full border border-white/10 px-2.5 py-1 text-[12px] leading-snug text-white/65 transition hover:border-white/30 hover:text-white';
-
-    const bubble = (role: 'user' | 'assistant') =>
-        role === 'user'
-            ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-white/[0.09] px-3.5 py-2.5 text-white'
-            : 'max-w-[92%] text-white/80';
+    const chip = 'rounded-md border border-white/10 px-2 py-1 text-[11px] leading-snug text-white/60 transition hover:border-neon/40 hover:text-white';
 
     return (
         <div className="fixed bottom-5 right-4 z-[120] sm:bottom-6 sm:right-6" data-component="ProfileBot">
             {open && (
-                <section aria-label={t.title} className="mb-4 w-[calc(100vw-2rem)] max-w-[400px] overflow-hidden rounded-2xl border border-white/12 bg-[#151515]/95 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
-                    <header className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                            <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-white">
-                                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#151515] bg-emerald-400" aria-hidden="true" />
-                            </span>
-                            <h3 className="truncate text-sm font-semibold text-white">{t.title}</h3>
+                <section aria-label={t.title} className="mb-4 w-[calc(100vw-2rem)] max-w-[420px] overflow-hidden rounded-[1.2rem] border border-white/14 bg-[#181818]/95 font-mono shadow-[0_24px_80px_rgba(0,0,0,0.58)] backdrop-blur-2xl">
+                    <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+                        <div className="min-w-0">
+                            <h3 className="flex items-center gap-2 text-sm text-white"><span className={`h-1.5 w-1.5 rounded-full bg-neon ${busy ? 'animate-pulse' : ''}`} aria-hidden="true" />{t.title}</h3>
                         </div>
-                        <div className="flex shrink-0 gap-1">
-                            <button onClick={reset} className="rounded-lg p-2 text-white/50 transition hover:bg-white/[0.06] hover:text-white" aria-label={t.reset} title={t.reset}><RotateCcw className="h-4 w-4" /></button>
-                            <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-white/50 transition hover:bg-white/[0.06] hover:text-white" aria-label={t.close} title={t.close}><X className="h-4 w-4" /></button>
+                        <div className="flex shrink-0 gap-2">
+                            <button onClick={reset} className="rounded-lg border border-white/10 p-2 text-white/55 transition hover:border-white/20 hover:text-white" aria-label={t.reset} title={t.reset}><RotateCcw className="h-4 w-4" /></button>
+                            <button onClick={() => setOpen(false)} className="rounded-lg border border-white/10 p-2 text-white/55 transition hover:border-white/20 hover:text-white" aria-label={t.close} title={t.close}><X className="h-4 w-4" /></button>
                         </div>
-                    </header>
+                    </div>
 
-                    <div ref={listRef} className="max-h-[min(400px,54vh)] space-y-4 overflow-y-auto px-4 py-4 text-[14px] leading-relaxed">
-                        <div className={bubble('assistant')}>{t.opener}</div>
+                    <div ref={listRef} className="max-h-[min(380px,52vh)] space-y-4 overflow-y-auto px-4 py-4 text-sm leading-relaxed">
+                        <div><p className="text-white/45"><span className="text-white/25">$</span> cris</p><div className="mt-1 border-l border-white/10 pl-3 text-white/72">{t.opener}</div></div>
                         {messages.map((message, index) => (
-                            <div key={index} className={bubble(message.role)}>
-                                {renderText(message.content)}
-                                {message.reply && message.reply.sources.length > 0 && (
-                                    <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-white/40">
-                                        <span>{copy[message.reply.lang].sources}:</span>
-                                        {message.reply.sources.map((source) => (
-                                            <a key={source.href} href={localHref(source.href, lang)} className="inline-flex items-center gap-0.5 text-white/70 underline decoration-white/25 underline-offset-4 hover:text-white">{source.label}<ArrowUpRight className="h-3 w-3" /></a>
-                                        ))}
-                                    </p>
-                                )}
+                            <div key={index}>
+                                <p className={message.role === 'user' ? 'text-neon' : 'text-white/45'}><span className="text-white/25">$</span> {message.role === 'user' ? t.you : 'cris'}</p>
+                                <div className={message.role === 'user' ? 'mt-1 text-white' : 'mt-1 border-l border-white/10 pl-3 text-white/72'}>
+                                    {renderText(message.content)}
+                                    {message.reply && message.reply.sources.length > 0 && (
+                                        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-white/35">
+                                            <span>{copy[message.reply.lang].sources}:</span>
+                                            {message.reply.sources.map((source) => (
+                                                <a key={source.href} href={localHref(source.href, lang)} className="inline-flex items-center gap-1 text-action hover:text-action-hover">{source.label}<ArrowUpRight className="h-3 w-3" /></a>
+                                            ))}
+                                        </p>
+                                    )}
+                                </div>
                             </div>
                         ))}
                         {busy && (
-                            <div aria-hidden="true" className={bubble('assistant')}>
-                                {stage.step === 'think' ? (
-                                    <span className="inline-flex items-center gap-1 py-1.5">
-                                        {[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/45" style={{ animationDelay: `${i * 0.15}s`, animationDuration: '0.9s' }} />)}
-                                    </span>
-                                ) : (
-                                    <>{renderText(partial)}<span className="ml-0.5 inline-block h-3.5 w-[2px] translate-y-0.5 animate-pulse bg-white/60" /></>
-                                )}
+                            <div aria-hidden="true">
+                                <p className="text-white/45"><span className="text-white/25">$</span> cris</p>
+                                <div className="mt-1 border-l border-white/10 pl-3">
+                                    {stage.step !== 'stream' && (
+                                        <p className="text-[11px] text-white/40">
+                                            <span className="animate-pulse text-neon">▍</span>{' '}
+                                            {stage.step === 'classify' ? t.classify : stage.step === 'compose' ? t.compose : stage.labels.length ? `${t.retrieve}: ${stage.labels.join(' · ')}` : t.noContext}
+                                        </p>
+                                    )}
+                                    {stage.step === 'stream' && <p className="text-white/72">{renderText(partial)}<span className="animate-pulse text-neon">▍</span></p>}
+                                </div>
                             </div>
                         )}
                         <p className="sr-only" role="status" aria-live="polite">{!busy && messages.length && messages[messages.length - 1].role === 'assistant' ? messages[messages.length - 1].content : ''}</p>
                     </div>
 
-                    <div className="border-t border-white/[0.08] p-3">
+                    <div className="border-t border-white/10 p-4">
                         {suggestions.length > 0 && (
-                            <div className="mb-2.5 flex flex-wrap gap-1.5">
-                                {suggestions.map((prompt) => <button key={prompt} onClick={() => ask(prompt)} className={chip}>{prompt}</button>)}
+                            <div className="mb-3 flex flex-wrap gap-1.5">
+                                {suggestions.map((prompt) => <button key={prompt} onClick={() => ask(prompt)} className={chip}><span className="text-white/25">›</span> {prompt}</button>)}
                             </div>
                         )}
-                        <form onSubmit={(event) => { event.preventDefault(); ask(); }} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/30 py-1 pl-3.5 pr-1 focus-within:border-white/25">
-                            <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} maxLength={240} className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none focus-visible:outline-none placeholder:text-white/35" />
+                        <form onSubmit={(event) => { event.preventDefault(); ask(); }} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/35 px-3 py-2 focus-within:border-neon/45">
+                            <span className="text-neon">$</span>
+                            <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} maxLength={240} className="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm text-white outline-none focus-visible:outline-none placeholder:text-white/30" />
                             {busy ? (
-                                <button type="button" onClick={finish} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white/80 transition hover:text-white" aria-label={t.stop} title={t.stop}><Square className="h-3 w-3" /></button>
+                                <button type="button" onClick={finish} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-white/70 transition hover:text-white" aria-label={t.stop} title={t.stop}><Square className="h-3.5 w-3.5" /></button>
                             ) : (
-                                <button type="submit" disabled={input.trim().length < 2} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-black transition disabled:cursor-not-allowed disabled:opacity-25" aria-label={t.send}><ArrowUp className="h-4 w-4" /></button>
+                                <button type="submit" disabled={input.trim().length < 2} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neon text-dark-900 transition disabled:cursor-not-allowed disabled:opacity-40" aria-label={t.send}><Send className="h-4 w-4" /></button>
                             )}
                         </form>
                     </div>
                 </section>
             )}
 
-            <button onClick={() => setOpen((value) => !value)} aria-expanded={open} className="group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#151515]/90 py-2 pl-2 pr-2 text-sm font-medium text-white shadow-[0_18px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl transition hover:border-white/30 sm:pr-4" aria-label={t.launcher}>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black"><Sparkles className="h-4 w-4" /></span>
+            <button onClick={() => setOpen((value) => !value)} aria-expanded={open} className="group flex items-center gap-3 rounded-[1rem] border border-neon/20 bg-[#181818]/88 px-3 py-3 font-mono text-sm font-bold text-white shadow-[0_18px_60px_rgba(0,0,0,0.42)] backdrop-blur-2xl transition hover:border-neon/50 hover:bg-white/[0.055]" aria-label={t.launcher}>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-neon/35 bg-neon/10 text-neon"><Terminal className="h-5 w-5" /></span>
                 <span className="hidden sm:inline">{t.launcher}</span>
             </button>
         </div>
