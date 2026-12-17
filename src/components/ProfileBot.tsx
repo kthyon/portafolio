@@ -25,7 +25,7 @@ const copy = {
         close: 'Cerrar asistente',
         send: 'Enviar',
         stop: 'Mostrar respuesta completa',
-        reset: 'Nueva sesión',
+        reset: 'Limpiar consola',
         how: 'cómo funciona',
         local: 'motor local',
         hint: 'enviar',
@@ -43,7 +43,7 @@ const copy = {
         close: 'Close assistant',
         send: 'Send',
         stop: 'Show full answer',
-        reset: 'New session',
+        reset: 'Clear console',
         how: 'how it works',
         local: 'local engine',
         hint: 'send',
@@ -127,7 +127,6 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
             if (saved?.messages?.length) {
                 setMessages(saved.messages);
                 memory.current = saved.memory ?? emptyMemory();
-                setOpen((value) => value || Boolean(saved.open));
             }
         } catch { /* storage unavailable: start fresh */ }
         return () => pending.current?.timers.forEach(clearTimeout);
@@ -143,7 +142,10 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
     useEffect(() => {
         if (!open) return;
         inputRef.current?.focus({ preventScroll: true });
-        const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setOpen(false);
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') { event.preventDefault(); resetRef.current(); }
+        };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
     }, [open]);
@@ -163,6 +165,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
 
     const ask = (raw?: string) => {
         const question = (raw ?? input).trim();
+        if (/^(clear|cls|limpiar)$/i.test(question)) { setInput(''); reset(); return; }
         if (question.length < 2) return;
         if (pending.current) finish();
         setInput('');
@@ -237,6 +240,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
     };
 
     const reset = () => {
+        setInput('');
         pending.current?.timers.forEach(clearTimeout);
         pending.current?.abort?.abort();
         pending.current = null;
@@ -244,6 +248,9 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
         setMessages([]); setPartial(''); setStage({ step: 'idle' });
         inputRef.current?.focus();
     };
+
+    const resetRef = useRef(reset);
+    resetRef.current = reset;
 
     const lastReply = useMemo(() => [...messages].reverse().find((m) => m.role === 'assistant')?.reply, [messages]);
     const lastMode = useMemo<Mode>(() => [...messages].reverse().find((m) => m.role === 'assistant')?.mode ?? (BOT_ENDPOINT ? 'ai' : 'local'), [messages]);
@@ -280,8 +287,8 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                             <span className="h-3 w-3 rounded-full bg-[#28c840]/85" />
                         </div>
                         <h3 className="absolute left-1/2 -translate-x-1/2 text-[11px] tracking-wide text-white/55">{t.title}</h3>
-                        <div className="flex shrink-0 gap-0.5">
-                            <button onClick={reset} className="rounded-md p-1.5 text-white/40 transition hover:bg-white/[0.06] hover:text-white" aria-label={t.reset} title={t.reset}><RotateCcw className="h-3.5 w-3.5" /></button>
+                        <div className="flex shrink-0 items-center gap-1">
+                            <button onClick={reset} disabled={!messages.length && !busy} className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/50 transition enabled:hover:border-white/25 enabled:hover:text-white disabled:opacity-30" aria-label={t.reset} title={`${t.reset} (Ctrl+L)`}><RotateCcw className="h-3 w-3" />clear</button>
                             <button onClick={() => setOpen(false)} className="rounded-md p-1.5 text-white/40 transition hover:bg-white/[0.06] hover:text-white" aria-label={t.close} title={t.close}><X className="h-3.5 w-3.5" /></button>
                         </div>
                     </div>
@@ -292,7 +299,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                             <span className="rounded-md bg-white/[0.07] px-2 py-0.5 text-white/75">~/cris</span>
                             <ModelChip mode={busy ? (pending.current?.mode ?? lastMode) : lastMode} label={modelLabel(busy ? (pending.current?.mode ?? lastMode) : lastMode)} />
                         </div>
-                        <a href={localHref('/about/#profile-assistant', lang)} className="shrink-0 text-[10px] text-white/40 underline decoration-white/20 underline-offset-4 transition hover:text-white">{t.how} ↗</a>
+                        <a href={localHref('/about/#profile-assistant', lang)} onClick={() => setOpen(false)} className="shrink-0 text-[10px] text-white/40 underline decoration-white/20 underline-offset-4 transition hover:text-white">{t.how} ↗</a>
                     </div>
 
                     {/* Blocks */}
