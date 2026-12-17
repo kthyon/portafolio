@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, CornerDownLeft, Eraser, Square, Terminal, X } from 'lucide-react';
+import { ArrowUpRight, CornerDownLeft, Eraser, Square, Terminal } from 'lucide-react';
 import { localHref } from './links';
 import { BOT_ENDPOINT } from './botConfig';
 import { emptyMemory, respond, starterQuestions, type Lang, type Memory, type Reply } from './profileBotEngine';
@@ -22,7 +22,10 @@ const copy = {
         noContext: 'sin coincidencias en el perfil',
         sources: 'fuentes',
         launcher: 'Preguntar por Cris',
-        close: 'Cerrar asistente',
+        close: 'Cerrar',
+        minimize: 'Minimizar',
+        expand: 'Ampliar',
+        shrink: 'Reducir',
         send: 'Enviar',
         stop: 'Mostrar respuesta completa',
         reset: 'Limpiar consola',
@@ -40,7 +43,10 @@ const copy = {
         noContext: 'no match in the profile',
         sources: 'sources',
         launcher: 'Ask about Cris',
-        close: 'Close assistant',
+        close: 'Close',
+        minimize: 'Minimize',
+        expand: 'Expand',
+        shrink: 'Restore size',
         send: 'Send',
         stop: 'Show full answer',
         reset: 'Clear console',
@@ -93,6 +99,7 @@ function ModelChip({ mode, label }: { mode: Mode; label: string }) {
 
 export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage?: Lang }) {
     const [open, setOpen] = useState(false);
+    const [expanded, setExpanded] = useState(false);
     const [lang, setLang] = useState<Lang>(initialLanguage);
     const [input, setInput] = useState('');
     const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -276,20 +283,19 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
     return (
         <div id="ask" className="fixed bottom-5 right-4 z-[120] sm:bottom-6 sm:right-6" data-component="ProfileBot">
             {open && (
-                <section aria-label={t.title} className="relative mb-4 w-[calc(100vw-2rem)] max-w-[440px] overflow-hidden rounded-xl border border-white/[0.12] bg-[linear-gradient(180deg,#1b1c1e_0%,#121314_100%)] font-mono shadow-[0_30px_90px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl">
+                <section aria-label={t.title} className={`relative mb-4 w-[calc(100vw-2rem)] ${expanded ? 'max-w-[680px]' : 'max-w-[440px]'} overflow-hidden transition-[max-width] duration-300 rounded-xl border border-white/[0.12] bg-[linear-gradient(180deg,#1b1c1e_0%,#121314_100%)] font-mono shadow-[0_30px_90px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl`}>
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true" />
 
                     {/* Title bar */}
                     <div className="relative flex items-center justify-between gap-3 border-b border-white/[0.07] px-3.5 py-2.5">
-                        <div className="flex items-center gap-1.5" aria-hidden="true">
-                            <span className="h-3 w-3 rounded-full bg-[#ff5f57]/85" />
-                            <span className="h-3 w-3 rounded-full bg-[#febc2e]/85" />
-                            <span className="h-3 w-3 rounded-full bg-[#28c840]/85" />
+                        <div className="group/lights flex items-center gap-1.5">
+                            <button type="button" onClick={() => setOpen(false)} aria-label={t.close} title={t.close} className="flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] text-[9px] font-bold leading-none text-black/0 transition group-hover/lights:text-black/60">×</button>
+                            <button type="button" onClick={() => setOpen(false)} aria-label={t.minimize} title={t.minimize} className="flex h-3 w-3 items-center justify-center rounded-full bg-[#febc2e] text-[9px] font-bold leading-none text-black/0 transition group-hover/lights:text-black/60">−</button>
+                            <button type="button" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? t.shrink : t.expand} title={expanded ? t.shrink : t.expand} aria-pressed={expanded} className="flex h-3 w-3 items-center justify-center rounded-full bg-[#28c840] text-[8px] font-bold leading-none text-black/0 transition group-hover/lights:text-black/60">{expanded ? '−' : '+'}</button>
                         </div>
                         <h3 className="absolute left-1/2 -translate-x-1/2 text-[11px] tracking-wide text-white/55">{t.title}</h3>
                         <div className="flex shrink-0 items-center gap-1">
                             <button onClick={reset} disabled={!messages.length && !busy} className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/50 transition enabled:hover:border-white/25 enabled:hover:text-white disabled:opacity-30" aria-label={t.reset} title={`${t.reset} (Ctrl+L)`}><Eraser className="h-3 w-3" />clear</button>
-                            <button onClick={() => setOpen(false)} className="rounded-md p-1.5 text-white/40 transition hover:bg-white/[0.06] hover:text-white" aria-label={t.close} title={t.close}><X className="h-3.5 w-3.5" /></button>
                         </div>
                     </div>
 
@@ -303,7 +309,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                     </div>
 
                     {/* Blocks */}
-                    <div ref={listRef} className="max-h-[min(400px,52vh)] overflow-y-auto text-[13px] leading-relaxed">
+                    <div ref={listRef} className={`${expanded ? 'max-h-[min(640px,62vh)]' : 'max-h-[min(400px,52vh)]'} overflow-y-auto text-[13px] leading-relaxed transition-[max-height] duration-300`}>
                         <div className="border-b border-white/[0.05] px-4 py-3.5 text-white/60">{t.opener}</div>
                         {blocks.map((block, index) => (
                             <div key={index} className={`group border-b border-white/[0.05] px-4 py-3.5 transition-colors hover:bg-white/[0.025] ${index === blocks.length - 1 ? 'bg-white/[0.02]' : ''}`}>
