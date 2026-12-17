@@ -49,8 +49,8 @@ function Portrait({ scrollYProgress }: { scrollYProgress: any }) {
         >
 
             <motion.img
-                src={`${baseUrl}portrait-cris-grain.webp`}
-                srcSet={`${baseUrl}portrait-cris-grain-960.webp 960w, ${baseUrl}portrait-cris-grain.webp 1600w`}
+                src={`${baseUrl}portrait-cris-cutout.webp`}
+                srcSet={`${baseUrl}portrait-cris-cutout-960.webp 960w, ${baseUrl}portrait-cris-cutout.webp 1600w`}
                 sizes="(max-width: 639px) 600px, (max-width: 1023px) 745px, 820px"
                 alt="Cristian Alvarado" width={1600} height={2400} fetchPriority="high"
                 className="portrait-grain absolute left-[20%] -top-[48%] h-[180%] w-auto max-w-none -translate-x-1/2 object-contain"
