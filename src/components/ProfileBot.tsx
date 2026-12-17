@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, CornerDownLeft, RotateCcw, Square, Terminal, X } from 'lucide-react';
+import { ArrowUpRight, CornerDownLeft, Eraser, Square, Terminal, X } from 'lucide-react';
 import { localHref } from './links';
 import { BOT_ENDPOINT } from './botConfig';
 import { emptyMemory, respond, starterQuestions, type Lang, type Memory, type Reply } from './profileBotEngine';
@@ -288,7 +288,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                         </div>
                         <h3 className="absolute left-1/2 -translate-x-1/2 text-[11px] tracking-wide text-white/55">{t.title}</h3>
                         <div className="flex shrink-0 items-center gap-1">
-                            <button onClick={reset} disabled={!messages.length && !busy} className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/50 transition enabled:hover:border-white/25 enabled:hover:text-white disabled:opacity-30" aria-label={t.reset} title={`${t.reset} (Ctrl+L)`}><RotateCcw className="h-3 w-3" />clear</button>
+                            <button onClick={reset} disabled={!messages.length && !busy} className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/50 transition enabled:hover:border-white/25 enabled:hover:text-white disabled:opacity-30" aria-label={t.reset} title={`${t.reset} (Ctrl+L)`}><Eraser className="h-3 w-3" />clear</button>
                             <button onClick={() => setOpen(false)} className="rounded-md p-1.5 text-white/40 transition hover:bg-white/[0.06] hover:text-white" aria-label={t.close} title={t.close}><X className="h-3.5 w-3.5" /></button>
                         </div>
                     </div>
