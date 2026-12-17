@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, RotateCcw, Sparkles, Square, X } from 'lucide-react';
 import { localHref } from './links';
+import { BOT_ENDPOINT } from './botConfig';
 import { emptyMemory, respond, starterQuestions, type Lang, type Memory, type Reply } from './profileBotEngine';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string; reply?: Reply };
@@ -60,7 +61,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
     const [stage, setStage] = useState<Stage>({ step: 'idle' });
     const [partial, setPartial] = useState('');
     const memory = useRef<Memory>(emptyMemory());
-    const pending = useRef<{ reply: Reply; timers: number[] } | null>(null);
+    const pending = useRef<{ reply: Reply; timers: number[]; text?: string; abort?: AbortController } | null>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const t = copy[lang];
@@ -105,8 +106,10 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
         const current = pending.current;
         if (!current) return;
         current.timers.forEach(clearTimeout);
+        current.abort?.abort();
         pending.current = null;
-        setMessages((prev) => [...prev, { role: 'assistant', content: current.reply.text, reply: current.reply }]);
+        const text = current.text?.trim() || current.reply.text;
+        setMessages((prev) => [...prev, { role: 'assistant', content: text, reply: { ...current.reply, text } }]);
         setPartial('');
         setStage({ step: 'idle' });
     }, []);
@@ -122,22 +125,62 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
         memory.current = result.memory;
         const reply = result.reply;
         const timers: number[] = [];
-        pending.current = { reply, timers };
+        const entry: { reply: Reply; timers: number[]; text?: string; abort?: AbortController } = { reply, timers };
+        pending.current = entry;
         const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+        // Local engine: short length-aware pause, then stream the reply word by word.
+        const playLocal = () => {
+            if (pending.current !== entry) return;
+            if (reduced) { finish(); return; }
+            setStage({ step: 'think' });
+            const parts = chunk(reply.text);
+            let at = 420 + Math.min(question.length * 6, 380) + Math.random() * 180;
+            later(() => setStage({ step: 'stream' }), at);
+            let shown = '';
+            parts.forEach((part) => {
+                at += 14 + Math.min(part.length, 10) * 2.5 + (/[.:;]\s*$/.test(part) ? 110 : /,\s*$/.test(part) ? 45 : 0);
+                later(() => { shown += part; setPartial(shown); }, at);
+            });
+            later(finish, at + 120);
+        };
 
-        // Short, length-aware pause before answering, then stream the reply word by word.
+        if (!BOT_ENDPOINT) { playLocal(); return; }
+
+        // AI answer from the Worker, streamed; any failure before the first token falls back to the local engine.
         setStage({ step: 'think' });
-        const parts = chunk(reply.text);
-        let at = 420 + Math.min(question.length * 6, 380) + Math.random() * 180;
-        later(() => setStage({ step: 'stream' }), at);
-        let shown = '';
-        parts.forEach((part) => {
-            at += 14 + Math.min(part.length, 10) * 2.5 + (/[.:;]\s*$/.test(part) ? 110 : /,\s*$/.test(part) ? 45 : 0);
-            later(() => { shown += part; setPartial(shown); }, at);
-        });
-        later(finish, at + 120);
+        const history = [...messages.slice(-9), { role: 'user' as const, content: question }].map(({ role, content }) => ({ role, content }));
+        const abort = new AbortController();
+        entry.abort = abort;
+        const firstToken = window.setTimeout(() => abort.abort(), 10000);
+        (async () => {
+            let text = '';
+            try {
+                const res = await fetch(BOT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history, lang }), signal: abort.signal });
+                if (!res.ok || !res.body) throw new Error(String(res.status));
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
+                for (;;) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    const piece = decoder.decode(value, { stream: true });
+                    if (!piece) continue;
+                    if (!text) { clearTimeout(firstToken); setStage({ step: 'stream' }); }
+                    text += piece;
+                    entry.text = text;
+                    if (pending.current === entry) setPartial(text);
+                }
+                clearTimeout(firstToken);
+                if (!text.trim()) throw new Error('empty');
+                if (pending.current === entry) finish();
+            } catch {
+                clearTimeout(firstToken);
+                if (pending.current !== entry) return;
+                if (text.trim()) finish();
+                else { entry.abort = undefined; playLocal(); }
+            }
+        })();
     };
 
     const reset = () => {
