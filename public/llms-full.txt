@@ -12,7 +12,7 @@ Pereira, Colombia · Remote from Colombia. Spanish · English B2 (upper-intermed
 ## Professional experience
 ### Software Engineer — Mercado Libre · Mercado Pago
 Dec 2023 – Present
-Build software, AI tooling and automation for Mercado Pago, a fintech platform with 93M monthly active users (company-reported, Q3 2026), across six Latin American markets.
+Build software, AI tooling and automation for Mercado Pago, a production fintech platform operating in six Latin American markets.
 - Build AI agents, MCP servers, reusable skills and workflows integrated with engineering tools and services.
 - Created user onboarding automation connecting Jira, Slack and internal applications for users across Latin America.
 - Collaborated on Mercado Pago landing pages and Developers sites as part of the engineering team.

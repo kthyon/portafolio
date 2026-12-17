@@ -34,7 +34,7 @@ const en = {
       "highlight": "ENGINEER",
       "subtitle": "Applied AI & Developer Tools"
     },
-    "description": "I build AI agents and MCP integrations for engineering teams across Latin America.",
+    "description": "I ship AI agents, MCP servers and backend integrations in production at Mercado Pago: tooling that engineers use inside their daily workflow.",
     "primaryCta": "Explore my work",
     "secondaryCta": "Download résumé",
     "trustIndicators": [
@@ -177,7 +177,7 @@ const en = {
         "role": "Software Engineer",
         "company": "Mercado Libre · Mercado Pago",
         "period": "Dec 2023 – Present",
-        "description": "Build software, AI tooling and automation for Mercado Pago, a fintech platform with 93M monthly active users (company-reported, Q3 2026), across six Latin American markets.",
+        "description": "Build software, AI tooling and automation for Mercado Pago, a production fintech platform operating in six Latin American markets.",
         "achievements": [
           "Build AI agents, MCP servers, reusable skills and workflows integrated with engineering tools and services.",
           "Created user onboarding automation connecting Jira, Slack and internal applications for users across Latin America.",
@@ -276,9 +276,9 @@ const en = {
     "title": "Scope, in facts",
     "items": [
       {
-        "value": "93M",
-        "label": "Monthly active users on Mercado Pago",
-        "sublabel": "Reported by Mercado Libre for Q3 2026. The scale of the platform I build for, not a personal metric."
+        "value": "6+ years",
+        "label": "Shipping production software",
+        "sublabel": "Software Engineer at UTP (2020–2023) and Mercado Libre · Mercado Pago (2023–present)."
       },
       {
         "value": "6 markets",
@@ -424,8 +424,8 @@ const en = {
   },
   "contact": {
     "eyebrow": "Connect",
-    "title": "Let’s talk about useful AI and reliable software.",
-    "description": "Based in Pereira, Colombia. Regional engineering experience across Latin America. English B2.",
+    "title": "Hiring for applied AI or backend engineering? Let’s talk.",
+    "description": "Based in Colombia (UTC−5), working hours overlap with US teams. Open to remote roles and contract work.",
     "linkedin": "Connect on LinkedIn",
     "github": "Explore GitHub",
     "resume": "Download résumé",
@@ -545,7 +545,7 @@ const es = {
       "highlight": "ENGINEER",
       "subtitle": "IA aplicada y herramientas para desarrolladores"
     },
-    "description": "Desarrollo agentes de IA e integraciones MCP para equipos de ingeniería en Latinoamérica.",
+    "description": "Construyo agentes de IA, servidores MCP e integraciones backend en producción en Mercado Pago: herramientas que los ingenieros usan dentro de su flujo de trabajo diario.",
     "primaryCta": "Explorar mi trabajo",
     "secondaryCta": "Descargar CV",
     "trustIndicators": [
@@ -688,7 +688,7 @@ const es = {
         "role": "Software Engineer",
         "company": "Mercado Libre · Mercado Pago",
         "period": "Dic 2023 – Actualidad",
-        "description": "Desarrollo software, herramientas de IA y automatizaciones para Mercado Pago, una plataforma fintech con 93 millones de usuarios activos mensuales (cifra de la compañía, Q3 2026), en seis mercados de Latinoamérica.",
+        "description": "Desarrollo software, herramientas de IA y automatizaciones para Mercado Pago, una plataforma fintech en producción que opera en seis mercados de Latinoamérica.",
         "achievements": [
           "Construyo agentes de IA, servidores MCP, skills reutilizables y flujos integrados con herramientas y servicios de ingeniería.",
           "Creé una automatización de altas de usuarios que conecta Jira, Slack y aplicaciones internas para Latinoamérica.",
@@ -787,9 +787,9 @@ const es = {
     "title": "Alcance, en hechos",
     "items": [
       {
-        "value": "93 M",
-        "label": "Usuarios activos mensuales de Mercado Pago",
-        "sublabel": "Cifra reportada por Mercado Libre para el Q3 2026. Es la escala de la plataforma para la que construyo, no una métrica personal."
+        "value": "6+ años",
+        "label": "Software en producción",
+        "sublabel": "Ingeniero de software en la UTP (2020–2023) y en Mercado Libre · Mercado Pago (2023–hoy)."
       },
       {
         "value": "6 mercados",
@@ -935,8 +935,8 @@ const es = {
   },
   "contact": {
     "eyebrow": "Contacto",
-    "title": "Hablemos de IA útil y software confiable.",
-    "description": "Pereira, Colombia. Experiencia de ingeniería regional en Latinoamérica. Inglés B2.",
+    "title": "¿Buscas ingeniería de IA aplicada o backend? Hablemos.",
+    "description": "Colombia (UTC−5), con horario compatible con equipos de EE. UU. Disponible para roles remotos y proyectos por contrato.",
     "linkedin": "Conectar en LinkedIn",
     "github": "Explorar GitHub",
     "resume": "Descargar CV",
