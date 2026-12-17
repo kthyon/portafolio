@@ -92,7 +92,7 @@ function ModelChip({ mode, label }: { mode: Mode; label: string }) {
     return (
         <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-white/60">
             <span className={`h-1.5 w-1.5 rounded-full ${mode === 'ai' ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]' : 'bg-white/40'}`} aria-hidden="true" />
-            {label}
+            <span className="whitespace-nowrap">{label.split(' · ')[0]}</span>{label.includes(' · ') && <span className="hidden whitespace-nowrap sm:inline">· {label.split(' · ')[1]}</span>}
         </span>
     );
 }
@@ -281,7 +281,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
         : '';
 
     return (
-        <div id="ask" className="fixed bottom-5 right-4 z-[120] sm:bottom-6 sm:right-6" data-component="ProfileBot">
+        <div id="ask" className="fixed bottom-5 right-4 z-[120] flex flex-col items-end sm:bottom-6 sm:right-6" data-component="ProfileBot">
             {open && (
                 <section aria-label={t.title} className={`relative mb-4 w-[calc(100vw-2rem)] ${expanded ? 'max-w-[680px]' : 'max-w-[440px]'} overflow-hidden transition-[max-width] duration-300 rounded-xl border border-white/[0.12] bg-[linear-gradient(180deg,#1b1c1e_0%,#121314_100%)] font-mono shadow-[0_30px_90px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl`}>
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true" />
@@ -289,9 +289,9 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                     {/* Title bar */}
                     <div className="relative flex items-center justify-between gap-3 border-b border-white/[0.07] px-3.5 py-2.5">
                         <div className="group/lights flex items-center gap-1.5">
-                            <button type="button" onClick={() => setOpen(false)} aria-label={t.close} title={t.close} className="h-3 w-3 rounded-full bg-[#ff5f57] transition hover:brightness-110" />
-                            <button type="button" onClick={() => setOpen(false)} aria-label={t.minimize} title={t.minimize} className="h-3 w-3 rounded-full bg-[#febc2e] transition hover:brightness-110" />
-                            <button type="button" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? t.shrink : t.expand} title={expanded ? t.shrink : t.expand} aria-pressed={expanded} className="h-3 w-3 rounded-full bg-[#28c840] transition hover:brightness-110" />
+                            <button type="button" onClick={() => setOpen(false)} aria-label={t.close} title={t.close} className="relative h-3 w-3 rounded-full before:absolute before:-inset-2 before:content-[''] bg-[#ff5f57] transition hover:brightness-110" />
+                            <button type="button" onClick={() => setOpen(false)} aria-label={t.minimize} title={t.minimize} className="relative h-3 w-3 rounded-full before:absolute before:-inset-2 before:content-[''] bg-[#febc2e] transition hover:brightness-110" />
+                            <button type="button" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? t.shrink : t.expand} title={expanded ? t.shrink : t.expand} aria-pressed={expanded} className="relative h-3 w-3 rounded-full before:absolute before:-inset-2 before:content-[''] bg-[#28c840] transition hover:brightness-110" />
                         </div>
                         <h3 className="absolute left-1/2 -translate-x-1/2 text-[11px] tracking-wide text-white/55">{t.title}</h3>
                         <div className="flex shrink-0 items-center gap-1">
@@ -354,7 +354,7 @@ export default function ProfileBot({ initialLanguage = 'en' }: { initialLanguage
                         )}
                         <form onSubmit={(event) => { event.preventDefault(); ask(); }} className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#0d0d0e] px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition focus-within:border-white/25 focus-within:shadow-[0_0_0_3px_rgba(211,215,218,0.06)]">
                             <span className="text-neon">❯</span>
-                            <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} maxLength={240} className="min-w-0 flex-1 bg-transparent py-1.5 text-[13px] text-white outline-none focus-visible:outline-none placeholder:text-white/25" />
+                            <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} maxLength={240} className="min-w-0 flex-1 bg-transparent py-1.5 text-[16px] sm:text-[13px] text-white outline-none focus-visible:outline-none placeholder:text-white/25" />
                             {busy ? (
                                 <button type="button" onClick={finish} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 text-white/70 transition hover:text-white" aria-label={t.stop} title={t.stop}><Square className="h-3 w-3" /></button>
                             ) : (

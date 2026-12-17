@@ -97,14 +97,14 @@ export default function Navbar({initialLanguage = 'en', pagePath = ''}: {initial
                             href={github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-gray-400 hover:text-action transition-colors" aria-label="GitHub"
+                            className="-m-2 inline-flex h-11 w-11 items-center justify-center text-gray-400 hover:text-action transition-colors" aria-label="GitHub"
                         >
                             <Github className="w-5 h-5" />
                         </a>
-                        <a href={languageSwitchHref} hrefLang={lang === 'en' ? 'es' : 'en'} aria-label={lang === 'en' ? 'Cambiar a español' : 'Switch to English'} className="text-gray-400 hover:text-action">
+                        <a href={languageSwitchHref} hrefLang={lang === 'en' ? 'es' : 'en'} aria-label={lang === 'en' ? 'Cambiar a español' : 'Switch to English'} className="-m-2 inline-flex h-11 min-w-11 items-center justify-center px-2 text-gray-400 hover:text-action">
                             <span className="text-sm font-bold uppercase">{lang === 'es' ? 'EN' : 'ES'}</span>
                         </a>
-                        <button aria-label={isOpen ? (lang === 'en' ? 'Close navigation' : 'Cerrar navegación') : (lang === 'en' ? 'Open navigation' : 'Abrir navegación')} aria-expanded={isOpen} aria-controls="mobile-navigation" onClick={() => setIsOpen(!isOpen)}>
+                        <button aria-label={isOpen ? (lang === 'en' ? 'Close navigation' : 'Cerrar navegación') : (lang === 'en' ? 'Open navigation' : 'Abrir navegación')} aria-expanded={isOpen} aria-controls="mobile-navigation" className="-m-2 inline-flex h-11 w-11 items-center justify-center" onClick={() => setIsOpen(!isOpen)}>
                             {isOpen ? <X /> : <Menu />}
                         </button>
                     </div>
