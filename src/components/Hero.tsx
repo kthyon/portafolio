@@ -30,8 +30,6 @@ function Portrait({ scrollYProgress }: { scrollYProgress: any }) {
     const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
     const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.075]);
     const imageOpacity = useTransform(scrollYProgress, [0, 0.78, 1], [1, 1, 0.72]);
-    const haloY = useTransform(scrollYProgress, [0, 1], ['6%', '24%']);
-    const haloScale = useTransform(scrollYProgress, [0, 1], [1, 1.22]);
     const foregroundY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
     const foregroundOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [0.18, 0.32, 0]);
 
@@ -55,15 +53,6 @@ function Portrait({ scrollYProgress }: { scrollYProgress: any }) {
             style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
             className="relative -left-[184px] h-[500px] w-[360px] sm:left-0 sm:h-[620px] sm:w-[470px] lg:left-0 lg:h-[680px] lg:w-[510px]"
         >
-            <motion.div
-                style={{
-                    x: useTransform(mouseX, [-0.5, 0.5], [-10, 10]),
-                    y: haloY,
-                    scale: haloScale,
-                    transform: 'translateZ(8px)',
-                }}
-                className="absolute inset-x-8 bottom-0 h-[76%] rounded-full bg-[radial-gradient(circle_at_50%_32%,rgba(211,215,218,0.025),rgba(255,255,255,0.025)_28%,rgba(0,0,0,0.2)_52%,transparent_78%)] blur-3xl"
-            />
 
             <motion.img
                 src={`${baseUrl}portrait-cris-grain.webp`}
@@ -102,14 +91,6 @@ function Portrait({ scrollYProgress }: { scrollYProgress: any }) {
                 className="absolute inset-0 pointer-events-none"
             />
 
-            <motion.div
-                style={{
-                    y: foregroundY,
-                    opacity: foregroundOpacity,
-                    transform: 'translateZ(132px)',
-                }}
-                className="pointer-events-none absolute left-1/2 top-[18%] h-[58%] w-[78%] -translate-x-1/2 rounded-full border border-white/[0.025] blur-[1px]"
-            />
         </motion.div>
     );
 }
@@ -137,11 +118,11 @@ export default function Hero({initialLanguage = 'en'}: {initialLanguage?: 'en' |
         >
             <motion.div
                 style={{ y: yBackground }}
-                className="absolute left-0 top-[18%] h-[64%] w-[42%] border-y border-white/5 pointer-events-none"
+                className="absolute left-0 top-[18%] h-[64%] w-[42%] border-y border-white/[0.08] pointer-events-none"
             />
 
             <div className="relative z-10 mx-auto grid min-h-[calc(100vh-7rem)] w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[120px_minmax(0,1fr)_420px] lg:gap-12">
-                <aside className="hidden h-full flex-col justify-between border-r border-white/10 py-2 pr-8 text-xs font-mono text-white/35 lg:flex">
+                <aside className="hidden h-full flex-col justify-between border-r border-white/[0.14] py-2 pr-8 text-xs font-mono text-white/35 lg:flex">
                     <span>01</span>
                     <span className="[writing-mode:vertical-rl] rotate-180 tracking-[0.35em]">
                         SYSTEMS / AI / PLATFORM
@@ -205,7 +186,7 @@ export default function Hero({initialLanguage = 'en'}: {initialLanguage?: 'en' |
 
                     <motion.div
                         style={{ y: yTags }}
-                        className="mt-10 flex max-w-xl flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5"
+                        className="mt-10 flex max-w-xl flex-wrap gap-x-6 gap-y-3 border-t border-white/[0.14] pt-5"
                     >
                         {hero.trustIndicators.map((brand) => (
                             <span
