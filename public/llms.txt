@@ -4,7 +4,7 @@
 
 ## Profile and evidence
 - [Portfolio](https://kthyon.github.io/portafolio/): selected work, experience and contact.
-- [Engineering cases and background](https://kthyon.github.io/portafolio/about/): Jira/Slack user onboarding automation, collaborative Mercado Pago web delivery, Nexo, education and languages.
+- [Engineering cases and background](https://kthyon.github.io/portafolio/about/): Jira/Slack user onboarding automation, collaborative Mercado Pago web delivery, Nexo, the AI profile assistant (Llama 3.3 70B on Workers AI), education and languages.
 - [Factual profile](https://kthyon.github.io/portafolio/cris-profile.md): plain-text professional facts.
 - [Full profile](https://kthyon.github.io/portafolio/llms-full.txt): experience, contributions, architecture and limitations.
 - [Nexo case study](https://kthyon.github.io/portafolio/work/nexo/): teaching problem, architecture, technology choices and demonstration screenshots. Guided demonstration by contact.

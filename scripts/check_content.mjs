@@ -7,8 +7,8 @@ const en=JSON.parse(source.split('const en = ')[1].split('const es = ')[0].trim(
 const es=JSON.parse(source.split('const es = ')[1].split('export type Language')[0].trim().replace(/;$/,''));
 const forbidden=/Staff Software Engineer|200M\+|2K hours|8 classes|8 clases|24 topics|24 temas|8 practical|8 cuadernos|nexo-ia-registros-utp|github\.com\/kthyon\/diplomado-utp-aula/i;
 for(const c of [en,es]){
- assert.equal(c.work.cards.length,4);
- assert.equal(c.about.cases.length,3);
+ assert.equal(c.work.cards.length,5);
+ assert.equal(c.about.cases.length,4);
  assert.equal(c.about.education.date,'2022-12-14');
  assert.equal(c.experience.jobs[0].role,'Software Engineer');
  assert.equal(c.experience.jobs.length,5);

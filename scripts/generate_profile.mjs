@@ -45,7 +45,7 @@ await writeFile('public/llms.txt',`# Cristian Alvarado — Engineering Portfolio
 
 ## Profile and evidence
 - [Portfolio](${root}): selected work, experience and contact.
-- [Engineering cases and background](${root}about/): Jira/Slack user onboarding automation, collaborative Mercado Pago web delivery, Nexo, education and languages.
+- [Engineering cases and background](${root}about/): Jira/Slack user onboarding automation, collaborative Mercado Pago web delivery, Nexo, the AI profile assistant (Llama 3.3 70B on Workers AI), education and languages.
 - [Factual profile](${root}cris-profile.md): plain-text professional facts.
 - [Full profile](${root}llms-full.txt): experience, contributions, architecture and limitations.
 - [Nexo case study](${root}work/nexo/): teaching problem, architecture, technology choices and demonstration screenshots. Guided demonstration by contact.

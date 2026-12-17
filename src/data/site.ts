@@ -167,6 +167,28 @@ const en = {
         ],
         "href": "/work/nexo/",
         "link": "Explore architecture and demo screenshots"
+      },
+      {
+        "id": "profile-assistant",
+        "category": "Portfolio · Applied AI in production",
+        "title": "An AI assistant grounded in my profile, at $0",
+        "problem": "Recruiters skim a portfolio in seconds and leave with unanswered questions. The site is static on GitHub Pages: no backend, no place to keep an API key, and the budget for an assistant was zero.",
+        "contribution": "I built a Cloudflare Worker that runs Llama 3.3 70B (open-weights) on Workers AI and answers only from my published profile, fetched at runtime and streamed back to the chat. It has an origin allowlist, a per-IP rate limit and token caps. Testing caught the model attributing a metric to the wrong project, so I added explicit attribution rules and lowered the temperature. If the Worker fails or the free quota runs out, the chat falls back to a local bilingual retrieval engine that runs in the browser.",
+        "result": "The assistant you can open on this site answers in English or Spanish with streamed responses at $0: on the Workers Free plan, usage above the daily free allocation fails instead of billing, and visitors then get the local engine without seeing an error.",
+        "flow": [
+          "Terminal-style chat (React)",
+          "Cloudflare Worker · rate limit · grounding",
+          "Workers AI · Llama 3.3 70B + local fallback"
+        ],
+        "tags": [
+          "Workers AI",
+          "Llama 3.3 70B",
+          "Grounding",
+          "Streaming",
+          "Fallback"
+        ],
+        "href": "/about/#ask",
+        "link": "Try it: open the assistant"
       }
     ]
   },
@@ -394,6 +416,28 @@ const en = {
           "JavaScript · Three.js",
           "Python · Colab",
           "D1 · SQLite"
+        ]
+      },
+      {
+        "id": "profile-assistant",
+        "category": "Applied AI · In production on this site",
+        "title": "AI assistant grounded in my profile",
+        "summary": "Llama 3.3 70B on Cloudflare Workers AI, grounded in my published profile, with streaming, rate limiting and a local fallback. Runs at $0.",
+        "scope": "The assistant available on this portfolio.",
+        "contribution": [
+          "Built the Worker, grounding rules, streaming chat and local fallback engine."
+        ],
+        "note": "Explore the problem, decisions and result.",
+        "links": [
+          {
+            "label": "Read the case",
+            "href": "/about/#profile-assistant"
+          }
+        ],
+        "tags": [
+          "Workers AI",
+          "Llama 3.3 70B",
+          "Grounding"
         ]
       }
     ]
@@ -678,6 +722,28 @@ const es = {
         ],
         "href": "/work/nexo/",
         "link": "Explorar arquitectura y capturas de demostración"
+      },
+      {
+        "id": "profile-assistant",
+        "category": "Portafolio · IA aplicada en producción",
+        "title": "Un asistente de IA anclado a mi perfil, con costo $0",
+        "problem": "Un recruiter revisa un portafolio en segundos y se va con preguntas sin responder. El sitio es estático en GitHub Pages: no tiene backend ni dónde guardar una API key, y el presupuesto para un asistente era cero.",
+        "contribution": "Construí un Cloudflare Worker que ejecuta Llama 3.3 70B (open-weights) en Workers AI y responde solo con mi perfil publicado, que lee en tiempo de ejecución y devuelve al chat en streaming. Tiene lista de orígenes permitidos, límite por IP y tope de tokens. En las pruebas detecté que el modelo atribuía una métrica al proyecto equivocado, así que agregué reglas explícitas de atribución y bajé la temperatura. Si el Worker falla o se agota la cuota gratuita, el chat pasa a un motor local de recuperación bilingüe que corre en el navegador.",
+        "result": "El asistente que puedes abrir en este sitio responde en español o inglés, en streaming y con costo $0: en el plan Workers Free, el uso por encima de la cuota diaria gratuita falla en lugar de cobrarse, y entonces el visitante recibe el motor local sin ver un error.",
+        "flow": [
+          "Chat estilo terminal (React)",
+          "Cloudflare Worker · límite · anclaje al perfil",
+          "Workers AI · Llama 3.3 70B + respaldo local"
+        ],
+        "tags": [
+          "Workers AI",
+          "Llama 3.3 70B",
+          "Anclaje",
+          "Streaming",
+          "Respaldo"
+        ],
+        "href": "/about/#ask",
+        "link": "Pruébalo: abre el asistente"
       }
     ]
   },
@@ -905,6 +971,28 @@ const es = {
           "JavaScript · Three.js",
           "Python · Colab",
           "D1 · SQLite"
+        ]
+      },
+      {
+        "id": "profile-assistant",
+        "category": "IA aplicada · En producción en este sitio",
+        "title": "Asistente de IA anclado a mi perfil",
+        "summary": "Llama 3.3 70B en Cloudflare Workers AI, anclado a mi perfil publicado, con streaming, límite de uso y respaldo local. Funciona con costo $0.",
+        "scope": "El asistente disponible en este portafolio.",
+        "contribution": [
+          "Construí el Worker, las reglas de anclaje, el chat en streaming y el motor local de respaldo."
+        ],
+        "note": "Explora el problema, las decisiones y el resultado.",
+        "links": [
+          {
+            "label": "Leer el caso",
+            "href": "/about/#profile-assistant"
+          }
+        ],
+        "tags": [
+          "Workers AI",
+          "Llama 3.3 70B",
+          "Anclaje"
         ]
       }
     ]

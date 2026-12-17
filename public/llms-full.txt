@@ -66,6 +66,14 @@ Result: One teaching tool connects interactive explanations, practical notebooks
 Architecture / workflow: Interactive learning interface → Authenticated JavaScript API → D1 / SQLite + local pending changes
 Case: https://kthyon.github.io/portafolio/about/#nexo-reliability
 
+### An AI assistant grounded in my profile, at $0
+Context: Portfolio · Applied AI in production
+Problem: Recruiters skim a portfolio in seconds and leave with unanswered questions. The site is static on GitHub Pages: no backend, no place to keep an API key, and the budget for an assistant was zero.
+My contribution: I built a Cloudflare Worker that runs Llama 3.3 70B (open-weights) on Workers AI and answers only from my published profile, fetched at runtime and streamed back to the chat. It has an origin allowlist, a per-IP rate limit and token caps. Testing caught the model attributing a metric to the wrong project, so I added explicit attribution rules and lowered the temperature. If the Worker fails or the free quota runs out, the chat falls back to a local bilingual retrieval engine that runs in the browser.
+Result: The assistant you can open on this site answers in English or Spanish with streamed responses at $0: on the Workers Free plan, usage above the daily free allocation fails instead of billing, and visitors then get the local engine without seeing an error.
+Architecture / workflow: Terminal-style chat (React) → Cloudflare Worker · rate limit · grounding → Workers AI · Llama 3.3 70B + local fallback
+Case: https://kthyon.github.io/portafolio/about/#profile-assistant
+
 ## Education
 Ingeniería de Software, CIAF Educación Superior. Graduated December 14, 2022.
 

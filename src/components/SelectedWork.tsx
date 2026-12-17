@@ -20,7 +20,7 @@ export default function SelectedWork({initialLanguage='en'}:{initialLanguage?:'e
      <div className="flex justify-end items-center border-t border-white/10 pt-5 text-xs"><span className="text-action">{es?'Explorar el caso':'Explore the case'} ↗</span></div>
     </a>
    </ScrollReveal>
-   <div>{cards.slice(0,3).map((c,i)=><ScrollReveal as="article" preset="slide" delay={i*.065} id={c.id} key={c.id} className="group border-t border-white/15 last:border-b">
+   <div>{[...cards.slice(0,3),...cards.slice(4)].map((c,i)=><ScrollReveal as="article" preset="slide" delay={i*.065} id={c.id} key={c.id} className="group border-t border-white/15 last:border-b">
     <a href={localHref(c.links[0].href,lang)} className="grid grid-cols-[28px_1fr_24px] sm:grid-cols-[38px_1fr_26px] gap-4 py-8 sm:py-9 items-center">
      <span className="text-[11px] font-mono text-gray-600 self-start pt-1.5">0{i+1}</span><div className="transition-transform duration-300 group-hover:translate-x-1"><p className="text-xs text-gray-500 mb-3">{c.category}</p><h3 className="text-xl sm:text-2xl font-semibold leading-tight group-hover:text-action transition-colors">{c.title}</h3><p className="text-sm text-gray-400 leading-relaxed mt-3 max-w-md">{c.summary}</p></div><ArrowUpRight size={22} strokeWidth={1.5} className="text-action/80 group-hover:text-action-hover transition-colors"/>
     </a>
