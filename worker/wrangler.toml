@@ -6,7 +6,13 @@ compatibility_date = "2026-12-01"
 # Published profile the assistant answers from (kept in sync with the portfolio build).
 PROFILE_URL = "https://kthyon.github.io/portafolio/cris-profile.md"
 ALLOWED_ORIGINS = "https://kthyon.github.io,http://localhost:4321,http://127.0.0.1:4321"
-MODEL = "claude-haiku-5-5"
+# Open model on Workers AI. ~90 questions/day fit in the free allocation with this model;
+# "@cf/meta/llama-3.1-8b-instruct-fp8-fast" fits ~500/day with lower quality.
+MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+
+# Workers AI (free daily allocation, no API key).
+[ai]
+binding = "AI"
 
 # Per-IP rate limit: 12 questions per minute.
 [[ratelimits]]

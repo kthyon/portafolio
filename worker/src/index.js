@@ -1,9 +1,11 @@
-// Cloudflare Worker: keeps the Anthropic API key server-side and answers questions about
-// Cris using only his published profile. Streams plain text back to the portfolio chat.
+// Cloudflare Worker: answers questions about Cris with an open model on Workers AI (free daily
+// allocation, no API key), using only his published profile. Streams plain text to the chat.
+// On the Workers Free plan, usage above the free allocation fails instead of billing; the chat
+// then falls back to its local engine.
 
 const MAX_TURNS = 10;          // previous messages kept for context
 const MAX_CHARS = 600;         // per message
-const MAX_TOKENS = 450;        // per answer (bounds cost)
+const MAX_TOKENS = 300;        // per answer (keeps usage inside the free allocation)
 const PROFILE_TTL = 60 * 60;   // seconds
 
 const EXTRA_FACTS = `
@@ -95,41 +97,39 @@ export default {
     let profile;
     try { profile = await loadProfile(env); } catch { return json(503, { error: 'profile' }, headers); }
 
-    const upstream = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'x-api-key': env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: env.MODEL,
-        max_tokens: MAX_TOKENS,
-        stream: true,
-        system: [
-          { type: 'text', text: RULES },
-          { type: 'text', text: `<profile>\n${profile}\n${EXTRA_FACTS}\n</profile>`, cache_control: { type: 'ephemeral' } },
+    let upstream;
+    try {
+      upstream = await env.AI.run(env.MODEL, {
+        messages: [
+          { role: 'system', content: `${RULES}\n\n<profile>\n${profile}\n${EXTRA_FACTS}\n</profile>` },
+          ...messages,
         ],
-        messages,
-      }),
-    });
-    if (!upstream.ok || !upstream.body) return json(502, { error: 'upstream', status: upstream.status }, headers);
+        max_tokens: MAX_TOKENS,
+        temperature: 0.3,
+        stream: true,
+      });
+    } catch (error) {
+      return json(503, { error: 'model', detail: String(error).slice(0, 200) }, headers);
+    }
 
-    // Convert Anthropic SSE into a plain-text stream of answer tokens.
+    // Workers AI streams SSE lines: data: {"response":"..."} … data: [DONE]. Forward only the text.
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
     let buffer = '';
-    const stream = upstream.body.pipeThrough(new TransformStream({
+    const stream = upstream.pipeThrough(new TransformStream({
       transform(chunk, controller) {
         buffer += decoder.decode(chunk, { stream: true });
         const lines = buffer.split('\n');
         buffer = lines.pop() ?? '';
         for (const line of lines) {
           if (!line.startsWith('data:')) continue;
+          const data = line.slice(5).trim();
+          if (!data || data === '[DONE]') continue;
           try {
-            const event = JSON.parse(line.slice(5));
-            if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta') controller.enqueue(encoder.encode(event.delta.text));
-          } catch { /* ignore keep-alives and partial lines */ }
+            const event = JSON.parse(data);
+            const text = event.response ?? event.choices?.[0]?.delta?.content ?? '';
+            if (text) controller.enqueue(encoder.encode(text));
+          } catch { /* ignore partial lines */ }
         }
       },
     }));
