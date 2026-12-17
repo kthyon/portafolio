@@ -86,31 +86,6 @@ const schema={'@context':'https://schema.org','@graph':graph};
 		mask-image: radial-gradient(circle at center, black, transparent 82%);
 		opacity: .14;
 	}
-	body::after {
-		content: "";
-		position: fixed;
-		inset: 0;
-		pointer-events: none;
-		z-index: 99;
-		background: linear-gradient(180deg, transparent, rgba(var(--brand-slate-rgb),0.025), transparent);
-		height: 28vh;
-		animation: page-scan 9s linear infinite;
-		opacity: .35;
-	}
-	@keyframes page-scan {
-		from {
-			transform: translateY(-35vh);
-		}
-		to {
-			transform: translateY(120vh);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		body::after {
-			animation: none;
-			display: none;
-		}
-	}
 	@keyframes skills-rail {
 		from {
 			transform: translateX(0);
