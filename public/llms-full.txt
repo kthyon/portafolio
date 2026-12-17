@@ -13,9 +13,9 @@ Pereira, Colombia · Remote from Colombia. Spanish · English B2 (upper-intermed
 ### Software Engineer — Mercado Libre · Mercado Pago
 Dec 2023 – Present
 Build software, AI tooling and automation for Mercado Pago, a production fintech platform operating in six Latin American markets.
-- Build AI agents, MCP servers, reusable skills and workflows integrated with engineering tools and services.
+- Build AI agents, MCP servers, reusable skills and workflows integrated with engineering tools and services, used by ~20 engineers and saving ~2 h/week each.
 - Created user onboarding automation connecting Jira, Slack and internal applications for users across Latin America.
-- Collaborated on Mercado Pago landing pages and Developers sites as part of the engineering team.
+- Shipped web implementation for Mercado Pago landing pages and Developers site sections as part of the engineering team.
 - Develop backend services with Go, Node.js and Java, and product interfaces with React and TypeScript; work with databases and CI/CD.
 
 ### Machine Learning & Deep Learning Instructor — Universidad Tecnológica de Pereira (UTP)

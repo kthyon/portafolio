@@ -1,8 +1,8 @@
 import ScrollReveal from './ScrollReveal';
 import React from 'react';
 import { useSiteConfig } from '../data/site';
-import { Globe2, Workflow, GraduationCap, Users } from 'lucide-react';
-const icons = [Users, Globe2, GraduationCap, Workflow];
+import { Globe2, Workflow, Bot, Code2 } from 'lucide-react';
+const icons = [Code2, Globe2, Bot, Workflow];
 
 const AdvantageItem = ({ value, label, sublabel, icon: Icon, index }: any) => (
     <ScrollReveal preset="rise" delay={index*.08}

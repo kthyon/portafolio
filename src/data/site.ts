@@ -179,9 +179,9 @@ const en = {
         "period": "Dec 2023 – Present",
         "description": "Build software, AI tooling and automation for Mercado Pago, a production fintech platform operating in six Latin American markets.",
         "achievements": [
-          "Build AI agents, MCP servers, reusable skills and workflows integrated with engineering tools and services.",
+          "Build AI agents, MCP servers, reusable skills and workflows integrated with engineering tools and services, used by ~20 engineers and saving ~2 h/week each.",
           "Created user onboarding automation connecting Jira, Slack and internal applications for users across Latin America.",
-          "Collaborated on Mercado Pago landing pages and Developers sites as part of the engineering team.",
+          "Shipped web implementation for Mercado Pago landing pages and Developers site sections as part of the engineering team.",
           "Develop backend services with Go, Node.js and Java, and product interfaces with React and TypeScript; work with databases and CI/CD."
         ]
       },
@@ -286,9 +286,9 @@ const en = {
         "sublabel": "Brazil, Mexico, Argentina, Colombia, Chile and Peru."
       },
       {
-        "value": "2 editions",
-        "label": "ML & Deep Learning at UTP",
-        "sublabel": "Instructor in the 2025 and 2026 editions of the Data Science diploma, supported by Nexo."
+        "value": "~20 engineers",
+        "label": "Using my AI tooling",
+        "sublabel": "Agents and MCP servers in daily engineering workflows, saving ~2 h/week per engineer."
       },
       {
         "value": "3 systems",
@@ -310,7 +310,7 @@ const en = {
         "id": "ai-tooling",
         "category": "Applied AI · Developer tooling",
         "title": "AI workflow integration",
-        "summary": "Agents, MCP servers and reusable skills connecting tools, services and engineering workflows.",
+        "summary": "Agents, MCP servers and reusable skills inside engineering workflows. Used by ~20 engineers, saving ~2 h/week each.",
         "scope": "Applied AI and developer tooling in the Mercado Pago engineering environment.",
         "contribution": [
           "Build agents, MCP integrations, reusable skills and workflow automation.",
@@ -355,7 +355,7 @@ const en = {
         "id": "developer-experiences",
         "category": "Backend · Developer experience",
         "title": "Fintech product engineering",
-        "summary": "Backend and interface development, including collaborative work on Mercado Pago and Developers web experiences.",
+        "summary": "Backend and interface development. Shipped web implementation for Mercado Pago landing pages and Developers site sections.",
         "scope": "Backend services and web implementation for Mercado Pago product pages and the Developers site.",
         "contribution": [
           "I collaborated with the team on Mercado Pago landing pages and Developers sites, contributing to their web implementation."
@@ -690,9 +690,9 @@ const es = {
         "period": "Dic 2023 – Actualidad",
         "description": "Desarrollo software, herramientas de IA y automatizaciones para Mercado Pago, una plataforma fintech en producción que opera en seis mercados de Latinoamérica.",
         "achievements": [
-          "Construyo agentes de IA, servidores MCP, skills reutilizables y flujos integrados con herramientas y servicios de ingeniería.",
+          "Construyo agentes de IA, servidores MCP, skills reutilizables y flujos integrados con herramientas y servicios de ingeniería, usados por ~20 ingenieros con un ahorro de ~2 h por semana cada uno.",
           "Creé una automatización de altas de usuarios que conecta Jira, Slack y aplicaciones internas para Latinoamérica.",
-          "Colaboré con el equipo en las landing pages y los sitios de Developers de Mercado Pago.",
+          "Implementé, como parte del equipo de ingeniería, landing pages de Mercado Pago y secciones del sitio de Developers.",
           "Desarrollo servicios backend con Go, Node.js y Java, e interfaces con React y TypeScript; trabajo con bases de datos y CI/CD."
         ]
       },
@@ -797,9 +797,9 @@ const es = {
         "sublabel": "Brasil, México, Argentina, Colombia, Chile y Perú."
       },
       {
-        "value": "2 ediciones",
-        "label": "ML y Deep Learning en la UTP",
-        "sublabel": "Docente en las ediciones 2025 y 2026 del Diplomado en Ciencia de Datos, con apoyo de Nexo."
+        "value": "~20 ingenieros",
+        "label": "Usan mis herramientas de IA",
+        "sublabel": "Agentes y servidores MCP en el flujo diario de ingeniería, con un ahorro de ~2 h por semana por ingeniero."
       },
       {
         "value": "3 sistemas",
@@ -821,7 +821,7 @@ const es = {
         "id": "ai-tooling",
         "category": "IA aplicada · Developer tooling",
         "title": "Integración de agentes y herramientas",
-        "summary": "Agentes, servidores MCP y skills para coordinar herramientas y servicios dentro de los flujos de ingeniería.",
+        "summary": "Agentes, servidores MCP y skills dentro de los flujos de ingeniería. Usados por ~20 ingenieros, con un ahorro de ~2 h por semana cada uno.",
         "scope": "IA aplicada y herramientas para desarrolladores en el entorno de ingeniería de Mercado Pago.",
         "contribution": [
           "Construyo agentes, integraciones MCP, skills reutilizables y automatización de flujos.",
@@ -866,7 +866,7 @@ const es = {
         "id": "developer-experiences",
         "category": "Backend · Developer experience",
         "title": "Ingeniería de producto en fintech",
-        "summary": "Desarrollo de backend e interfaces, con colaboración en las experiencias web de Mercado Pago y Developers.",
+        "summary": "Desarrollo de backend e interfaces. Implementación web publicada en landing pages de Mercado Pago y secciones del sitio de Developers.",
         "scope": "Servicios backend e implementación web para las páginas de producto de Mercado Pago y el sitio de Developers.",
         "contribution": [
           "Colaboré con el equipo en las landing pages y los sitios de Developers de Mercado Pago, contribuyendo a su implementación web."
