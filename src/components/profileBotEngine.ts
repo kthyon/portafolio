@@ -1,4 +1,4 @@
-// Local retrieval engine for the profile assistant. No network and no language model:
+// Local retrieval engine for the profile assistant. Runs in the browser, no network calls:
 // it classifies the question, retrieves topics from a small knowledge graph, keeps
 // conversational memory (follow-ups, repeats) and composes a reply. Every statement
 // comes from the published portfolio content; anything else is answered as unknown.
@@ -56,7 +56,7 @@ export const topics: Topic[] = [
             en: 'His formal role is Software Engineer. Before that he was a software engineer at UTP (2020–2023) and an instructor at CIAF (2023). He is based in Pereira, Colombia.',
         },
         source: src.about,
-        next: ['agents', 'experience', 'differentiator'],
+        next: ['impact', 'agents', 'differentiator'],
     },
     {
         id: 'agents',
@@ -64,8 +64,8 @@ export const topics: Topic[] = [
         ask: { es: '¿Qué hace con agentes de IA y MCP?', en: 'What does he build with AI agents and MCP?' },
         keywords: ['mcp', 'agentes', 'agents', 'agent', 'agente', 'skills', 'ai tooling', 'ia', 'ai', 'inteligencia artificial', 'artificial intelligence', 'llm', 'llms', 'foco', 'focus', 'enfoque', 'developer tools', 'herramientas para desarrolladores', 'tooling', 'productividad', 'productivity'],
         answer: {
-            es: 'Su foco técnico es IA aplicada a flujos de ingeniería: construye agentes de IA, servidores MCP, skills reutilizables y automatizaciones integradas con las herramientas y servicios que los equipos ya usan en Mercado Pago.',
-            en: 'His technical focus is AI applied to engineering workflows: he builds AI agents, MCP servers, reusable skills and automation integrated with the tools and services teams already use at Mercado Pago.',
+            es: 'Su foco técnico es IA aplicada a flujos de ingeniería: construye agentes de IA, servidores MCP, skills reutilizables y automatizaciones integradas con las herramientas y servicios que los equipos ya usan en Mercado Pago. Hoy las usan ~20 ingenieros, con un ahorro de ~2 h por semana cada uno.',
+            en: 'His technical focus is AI applied to engineering workflows: he builds AI agents, MCP servers, reusable skills and automation integrated with the tools and services teams already use at Mercado Pago. About 20 engineers use them today, saving ~2 h/week each.',
         },
         more: {
             es: 'La idea es que la automatización corra dentro del flujo de trabajo y no al lado: conectar herramientas y servicios a tareas técnicas y automatizar procesos repetitivos. El detalle interno de esos sistemas no es público.',
@@ -73,6 +73,22 @@ export const topics: Topic[] = [
         },
         source: src.work,
         next: ['automation', 'stack', 'nexo'],
+    },
+    {
+        id: 'impact',
+        label: { es: 'impacto', en: 'impact' },
+        ask: { es: '¿Qué impacto ha tenido su trabajo?', en: 'What impact has his work had?' },
+        keywords: ['impacto', 'impact', 'resultados', 'results', 'metricas', 'metrics', 'logros', 'achievements', 'numeros', 'numbers', 'kpi', 'ahorro', 'savings', 'adopcion', 'adoption', 'outcomes', 'accomplishments', 'cuantas personas', 'cuantos ingenieros', 'cuantos usuarios', 'how many', 'cuanta gente', 'used by', 'lo usan', 'las usan', 'tiempo ahorra', 'time saved'],
+        answer: {
+            es: 'Lo más medible: sus herramientas de IA (agentes y servidores MCP) las usan ~20 ingenieros y les ahorran ~2 h por semana a cada uno. Además unificó en un solo flujo automatizado las altas de usuarios que pasaban por 3 sistemas (Jira, Slack y aplicaciones internas), y lleva más de 6 años construyendo software en producción.',
+            en: 'The most measurable part: his AI tooling (agents and MCP servers) is used by ~20 engineers and saves each of them ~2 h/week. He also unified user onboarding that crossed 3 systems (Jira, Slack and internal applications) into one automated flow, and has 6+ years shipping production software.',
+        },
+        more: {
+            es: 'Ese trabajo se hace en Mercado Pago, que opera en seis mercados de Latinoamérica. En su proyecto propio, Nexo, el resultado es una herramienta que usa en clase: explicación interactiva, práctica en notebooks y progreso individual en un mismo lugar.',
+            en: 'That work happens at Mercado Pago, which operates in six Latin American markets. In his own project, Nexo, the result is a tool he uses in class: interactive explanation, notebook practice and individual progress in one place.',
+        },
+        source: src.work,
+        next: ['agents', 'automation', 'contact'],
     },
     {
         id: 'automation',
@@ -96,8 +112,8 @@ export const topics: Topic[] = [
         ask: { es: '¿Cómo colabora con producto?', en: 'How does he work with product?' },
         keywords: ['frontend', 'front end', 'front-end', 'developers', 'landing', 'landings', 'producto', 'product', 'colabora', 'collaboration', 'collaborates', 'colaboracion', 'web', 'interfaces', 'ui', 'backend', 'back end', 'servicios', 'services'],
         answer: {
-            es: 'Trabaja como parte de un equipo de producto: desarrolla servicios backend en Go, Node.js y Java e interfaces en React y TypeScript, y colaboró en las landing pages y los sitios de Developers de Mercado Pago.',
-            en: 'He works as part of a product team: he develops backend services in Go, Node.js and Java and interfaces in React and TypeScript, and collaborated on Mercado Pago landing pages and Developers sites.',
+            es: 'Trabaja como parte de un equipo de producto: desarrolla servicios backend en Go, Node.js y Java e interfaces en React y TypeScript, e implementó, con su equipo, landing pages de Mercado Pago y secciones del sitio de Developers.',
+            en: 'He works as part of a product team: he develops backend services in Go, Node.js and Java and interfaces in React and TypeScript, and shipped, with his team, the web implementation of Mercado Pago landing pages and Developers site sections.',
         },
         more: {
             es: 'En ese caso el aporte fue de implementación web dentro del trabajo del equipo; el portafolio lo presenta como entrega colaborativa, no como autoría individual.',
@@ -132,8 +148,8 @@ export const topics: Topic[] = [
             en: 'Since December 2023 he has built software, AI tooling and automation for Mercado Pago, Mercado Libre’s fintech, across six markets: Brazil, Mexico, Argentina, Colombia, Chile and Peru.',
         },
         more: {
-            es: 'Como contexto de escala, Mercado Libre reportó 93 millones de usuarios activos mensuales en Mercado Pago para el Q3 de 2026. Es una cifra de la compañía, no una métrica personal de Cris.',
-            en: 'For scale, Mercado Libre reported 93 million monthly active users on Mercado Pago for Q3 2026. That is a company figure, not a personal metric of his.',
+            es: 'Ahí trabaja en tres frentes: herramientas de IA para ingenieros (agentes y servidores MCP), integraciones entre sistemas internos como Jira, Slack y aplicaciones propias, y desarrollo backend y web de producto.',
+            en: 'There he works on three fronts: AI tooling for engineers (agents and MCP servers), integrations between internal systems such as Jira, Slack and in-house applications, and backend and web product development.',
         },
         source: src.experience,
         next: ['agents', 'automation', 'teams'],
@@ -238,7 +254,7 @@ export const topics: Topic[] = [
         id: 'differentiator',
         label: { es: 'diferencial', en: 'differentiator' },
         ask: { es: '¿Qué lo diferencia?', en: 'What makes him different?' },
-        keywords: ['diferencia', 'diferencial', 'different', 'differentiator', 'unico', 'unique', 'destaca', 'stands out', 'fortalezas', 'strengths', 'por que contratar', 'why hire', 'valor', 'value'],
+        keywords: ['diferencia', 'diferencial', 'different', 'differentiator', 'unico', 'unique', 'destaca', 'stands out', 'fortalezas', 'strengths', 'por que contratar', 'why hire', 'hire him', 'should i hire', 'contratarlo', 'contratarle', 'valor', 'value'],
         answer: {
             es: 'La combinación: IA aplicada a flujos reales de ingeniería (agentes y MCP), ingeniería de producto en una fintech regional y docencia de ML y Deep Learning, para la que construyó su propia herramienta, Nexo. Explica lo que construye y documenta también sus límites.',
             en: 'The combination: AI applied to real engineering workflows (agents and MCP), product engineering at a regional fintech, and ML and Deep Learning teaching, for which he built his own tool, Nexo. He explains what he builds and documents its limits too.',
@@ -252,8 +268,8 @@ export const topics: Topic[] = [
         ask: { es: '¿Dónde está y qué idiomas habla?', en: 'Where is he based and which languages does he speak?' },
         keywords: ['remote', 'remoto', 'location', 'ubicacion', 'donde', 'where', 'vive', 'based', 'pereira', 'colombia', 'ingles', 'english', 'idiomas', 'spanish', 'espanol', 'habla', 'speaks', 'zona horaria', 'timezone', 'relocation', 'reubicacion'],
         answer: {
-            es: 'Está en Pereira, Colombia, y trabaja en remoto desde Colombia. Habla español y tiene inglés B2.',
-            en: 'He is based in Pereira, Colombia, and works remotely from Colombia. He speaks Spanish and has B2 English.',
+            es: 'Está en Pereira, Colombia (UTC−5), con horario compatible con equipos de EE. UU., y trabaja en remoto. Habla español nativo e inglés B2.',
+            en: 'He is based in Pereira, Colombia (UTC−5), with working hours that overlap US teams, and works remotely. He speaks native Spanish and B2 English.',
         },
         source: src.contact,
         next: ['contact', 'teams'],
@@ -359,9 +375,9 @@ const say = {
     greet: { es: 'Hola. Soy el asistente del perfil de Cris: pregúntame por su trabajo con agentes de IA y MCP, su experiencia en Mercado Pago, Nexo, su stack o cómo contactarlo.', en: 'Hi. I’m the assistant for Cris’ profile: ask me about his work with AI agents and MCP, his experience at Mercado Pago, Nexo, his stack or how to reach him.' },
     thanks: { es: 'Con gusto. Si quieres seguir, puedo contarte más de cualquiera de estos temas.', en: 'You’re welcome. If you want to keep going, I can tell you more about any of these.' },
     bye: { es: 'Hasta luego. Si quieres hablar con Cris directamente, LinkedIn es la vía.', en: 'See you. If you want to talk to Cris directly, LinkedIn is the way.' },
-    meta: { es: 'Soy un asistente local, no un modelo de lenguaje: no hay servidor ni LLM detrás. Todo corre en tu navegador: clasifico tu pregunta, recupero los temas relevantes de un pequeño grafo de conocimiento con el contenido publicado en este portafolio y compongo la respuesta, recordando de qué veníamos hablando. Si algo no está en el perfil, te lo digo en vez de inventarlo.', en: 'I’m a local assistant, not a language model: there is no server or LLM behind me. Everything runs in your browser: I classify your question, retrieve the relevant topics from a small knowledge graph built from this portfolio’s published content and compose the reply, remembering what we were talking about. If something is not in the profile, I say so instead of making it up.' },
+    meta: { es: 'Soy el asistente del portafolio de Cris, no un chatbot de propósito general. Respondo solo con lo que él ha publicado aquí, recuerdo el hilo de la conversación y, si algo no está en su perfil, te lo digo en lugar de inventarlo.', en: 'I’m Cris’ portfolio assistant, not a general-purpose chatbot. I answer only from what he has published here, keep track of the conversation, and if something isn’t in his profile I tell you instead of making it up.' },
     help: { es: 'Puedo responder sobre lo que está publicado en el portafolio: IA aplicada y MCP, automatización con Jira y Slack, ingeniería de producto en Mercado Pago, Nexo y su arquitectura, docencia, stack, trayectoria, ubicación e idiomas, y contacto. También entiendo preguntas de seguimiento como “cuéntame más” o “¿sabe Go?”.', en: 'I can answer about what is published in the portfolio: applied AI and MCP, automation with Jira and Slack, product engineering at Mercado Pago, Nexo and its architecture, teaching, stack, career, location and languages, and contact. I also understand follow-ups like “tell me more” or “does he know Go?”.' },
-    hiring: { es: `Eso no está en el perfil publicado (disponibilidad, condiciones o compensación), y prefiero no suponerlo. Lo responde Cris directamente por LinkedIn: ${LINKEDIN}`, en: `That is not in the published profile (availability, terms or compensation), and I’d rather not guess. Cris answers that directly on LinkedIn: ${LINKEDIN}` },
+    hiring: { es: `Está abierto a roles remotos y a proyectos por contrato, desde Colombia (UTC−5) con horario compatible con equipos de EE. UU. Condiciones, compensación y fechas las conversa directamente: ${LINKEDIN}`, en: `He’s open to remote roles and contract work, from Colombia (UTC−5) with hours that overlap US teams. Terms, compensation and timing he discusses directly: ${LINKEDIN}` },
     personal: { es: 'Solo tengo información profesional publicada en el portafolio; los datos personales no hacen parte de él.', en: 'I only have the professional information published in the portfolio; personal details are not part of it.' },
     noMore: { es: 'No veníamos hablando de un tema concreto. ¿Sobre qué quieres que profundice?', en: 'We weren’t on a specific topic yet. What would you like me to go deeper on?' },
     fallback: { es: 'Eso no aparece en el perfil publicado, así que no puedo responderlo con certeza. Para algo tan específico, lo mejor es preguntarle a Cris por LinkedIn. Mientras tanto, sí puedo ayudarte con esto:', en: 'That is not in the published profile, so I can’t answer it reliably. For something that specific, it’s best to ask Cris on LinkedIn. Meanwhile, I can help with these:' },
@@ -371,7 +387,7 @@ const say = {
     techNo: { es: (t: string) => `${t} no aparece en el perfil publicado, así que no puedo afirmar que lo use. Lo que sí está documentado: Go, Node.js, Java, Python, TypeScript y React; CI/CD, AWS/GCP, Kubernetes y Terraform; y en Nexo, JavaScript con Three.js y Cloudflare D1.`, en: (t: string) => `${t} is not in the published profile, so I can’t claim he uses it. What is documented: Go, Node.js, Java, Python, TypeScript and React; CI/CD, AWS/GCP, Kubernetes and Terraform; and in Nexo, JavaScript with Three.js and Cloudflare D1.` },
 };
 
-const defaultNext = ['agents', 'fintech', 'nexo', 'stack', 'contact'];
+const defaultNext = ['impact', 'agents', 'fintech', 'stack', 'contact'];
 
 function suggest(ids: string[], memory: Memory, lang: Lang, exclude: string[] = []) {
     const pool = [...ids, ...defaultNext].filter((id, i, a) => a.indexOf(id) === i && !exclude.includes(id) && byId.has(id));
@@ -390,8 +406,7 @@ function speak(topic: Topic, memory: Memory, lang: Lang) {
     memory.seen[topic.id] = n + 1;
     if (n === 0) return topic.answer[lang];
     if (n === 1 && topic.more) return topic.more[lang];
-    if (n === 1) return say.recap[lang] + topic.answer[lang].charAt(0).toLowerCase() + topic.answer[lang].slice(1);
-    return say.exhausted[lang](topic.label[lang]);
+    return say.recap[lang] + topic.answer[lang].charAt(0).toLowerCase() + topic.answer[lang].slice(1);
 }
 
 export function respond(question: string, pageLang: Lang, previous: Memory): { reply: Reply; memory: Memory } {
@@ -404,7 +419,7 @@ export function respond(question: string, pageLang: Lang, previous: Memory): { r
 
     if (re.meta.test(q)) return small(say.meta[lang]);
     if (re.personal.test(q)) return small(say.personal[lang]);
-    if (re.hiring.test(q) && !/\b(why hire|por que contratar)/.test(q)) { const t = byId.get('contact')!; memory.last = ['contact']; return done(build('answer', lang, say.hiring[lang], [t], memory, t.next)); }
+    if (re.hiring.test(q) && !/\b(why|por que|should|deberia)\b.*\b(hire|contratar)/.test(q)) { const t = byId.get('contact')!; memory.last = ['contact']; return done(build('answer', lang, say.hiring[lang], [t], memory, t.next)); }
 
     // Technology questions: answer yes/no from the profile instead of guessing.
     const techAsked = re.techQ.test(q) || re.yesno.test(q) || (tokens.length <= 2 && !re.more.test(q));
@@ -451,4 +466,4 @@ export function respond(question: string, pageLang: Lang, previous: Memory): { r
     return done(build('fallback', lang, say.fallback[lang], [], memory, defaultNext));
 }
 
-export const starterQuestions = (lang: Lang) => ['agents', 'fintech', 'nexo', 'stack', 'teams', 'work_style', 'differentiator', 'contact'].map((id) => byId.get(id)!.ask[lang]);
+export const starterQuestions = (lang: Lang) => ['impact', 'agents', 'differentiator', 'stack', 'fintech', 'nexo', 'location', 'contact'].map((id) => byId.get(id)!.ask[lang]);
