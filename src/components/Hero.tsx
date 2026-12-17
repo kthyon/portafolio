@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import {
     motion,
-    useMotionTemplate,
     useMotionValue,
     useScroll,
     useSpring,
@@ -24,14 +23,9 @@ function Portrait({ scrollYProgress }: { scrollYProgress: any }) {
 
     const rotateX = useTransform(mouseY, [-0.5, 0.5], ['3deg', '-3deg']);
     const rotateY = useTransform(mouseX, [-0.5, 0.5], ['-4deg', '4deg']);
-    const glowX = useTransform(mouseX, [-0.5, 0.5], ['78%', '22%']);
-    const glowY = useTransform(mouseY, [-0.5, 0.5], ['75%', '25%']);
-    const glare = useMotionTemplate`radial-gradient(circle at ${glowX} ${glowY}, rgba(0,0,0,0.18), transparent 45%)`;
     const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
     const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.075]);
     const imageOpacity = useTransform(scrollYProgress, [0, 0.78, 1], [1, 1, 0.72]);
-    const foregroundY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
-    const foregroundOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [0.18, 0.32, 0]);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!ref.current) return;
@@ -75,21 +69,6 @@ function Portrait({ scrollYProgress }: { scrollYProgress: any }) {
                 }}
             />
 
-            <motion.div
-                style={{
-                    background: glare,
-                    y: foregroundY,
-                    opacity: foregroundOpacity,
-                    transform: 'translateZ(100px)',
-                    WebkitMaskImage:
-                        'radial-gradient(120% 72% at 50% 18%, black 58%, transparent 100%), radial-gradient(105% 46% at 50% 100%, transparent 0%, transparent 28%, black 60%)',
-                    WebkitMaskComposite: 'source-in',
-                    maskImage:
-                        'radial-gradient(120% 72% at 50% 18%, black 58%, transparent 100%), radial-gradient(105% 46% at 50% 100%, transparent 0%, transparent 28%, black 60%)',
-                    maskComposite: 'intersect',
-                }}
-                className="absolute inset-0 pointer-events-none"
-            />
 
         </motion.div>
     );
