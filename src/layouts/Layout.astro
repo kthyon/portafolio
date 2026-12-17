@@ -67,11 +67,9 @@ const schema={'@context':'https://schema.org','@graph':graph};
 	body {
 		min-height: 100vh;
 		background:
-			radial-gradient(circle at top left, rgba(var(--brand-accent-rgb),0.012), transparent 28%),
-			radial-gradient(circle at 72% 88%, rgba(var(--brand-slate-rgb),0.018), transparent 24%),
 			url('/grain-photo.png') var(--brand-background);
 		/* Film grain matched to the portrait (mean ≈15, σ ≈6) so the photo blends into the page */
-		background-size: auto, auto, 256px 256px;
+		background-size: 256px 256px;
 	}
 	body::before {
 		content: "";
